@@ -1,0 +1,5 @@
+sdk="${ANDROID_HOME:?Set ANDROID_HOME}/platforms/android-36/android.jar"
+bt="$ANDROID_HOME/build-tools/36.0.0"
+export PATH="$bt:$PATH"
+sig="${APKSIGNER_JAR:-$bt/lib/apksigner.jar}"
+d8jar="${D8_JAR:-$bt/lib/d8.jar}"
