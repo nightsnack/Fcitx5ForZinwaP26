@@ -56,6 +56,12 @@ APK 未申请 INTERNET 权限。输入法会处理键入的内容，学习数据
 
 欢迎[提交问题](https://github.com/nightsnack/Fcitx5ForZinwaP26/issues)，请附机型、系统版本、键盘模式、Shizuku 状态和复现步骤。建议在练习页复现，避免上传聊天记录、密码或私人词库。
 
+## 源码与构建
+
+[下载 0.16 Beta 源码](https://github.com/nightsnack/Fcitx5ForZinwaP26/archive/refs/tags/v0.16-beta-source.zip) · [构建与测试](BUILD.md) · [组件来源和许可](NOTICE.md)
+
+选词逻辑见 [FlyingIME.java](src/FlyingIME.java)，练习页见 [SettingsPage.java](src/SettingsPage.java)，手势识别见 [touch.c](native/touch.c)，词库和转换脚本见 [lex](lex)。最初的发布标签只含说明与演示素材，复现此版本请使用 **v0.16-beta-source** 标签。
+
 ## 致谢
 
-感谢 [Fcitx5 for Android](https://github.com/fcitx5-android/fcitx5-android)、[雾凇拼音](https://github.com/iDvel/rime-ice) 和 [Shizuku](https://github.com/RikkaApps/Shizuku) 的贡献者。这个仓库用于发布 P26 修改版的安装包、使用说明和演示素材。
+感谢 [Fcitx5 for Android](https://github.com/fcitx5-android/fcitx5-android)、[雾凇拼音](https://github.com/iDvel/rime-ice) 和 [Shizuku](https://github.com/RikkaApps/Shizuku) 的贡献者。

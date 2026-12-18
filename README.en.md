@@ -56,6 +56,12 @@ The APK does not request the INTERNET permission. The keyboard processes what yo
 
 [Open an issue](https://github.com/nightsnack/Fcitx5ForZinwaP26/issues) with your device, OS version, keyboard mode, Shizuku status and steps to reproduce. Use the practice screen for examples and leave out private messages, passwords and personal dictionaries.
 
+## Source and builds
+
+[0.16 Beta source ZIP](https://github.com/nightsnack/Fcitx5ForZinwaP26/archive/refs/tags/v0.16-beta-source.zip) · [Build and test](BUILD.md) · [Credits and licenses](NOTICE.md)
+
+Start with [FlyingIME.java](src/FlyingIME.java) for candidate selection, [SettingsPage.java](src/SettingsPage.java) for the practice screen, [touch.c](native/touch.c) for swipe recognition and [lex](lex) for the dictionary. The original release tag contains the guides and media. Use the **v0.16-beta-source** tag for the matching code.
+
 ## Credits
 
-Thanks to the contributors to [Fcitx5 for Android](https://github.com/fcitx5-android/fcitx5-android), [Rime Ice](https://github.com/iDvel/rime-ice) and [Shizuku](https://github.com/RikkaApps/Shizuku). This repository hosts the APK, guides and demo materials for the P26 edition.
+Thanks to the contributors to [Fcitx5 for Android](https://github.com/fcitx5-android/fcitx5-android), [Rime Ice](https://github.com/iDvel/rime-ice) and [Shizuku](https://github.com/RikkaApps/Shizuku).
