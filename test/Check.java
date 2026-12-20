@@ -68,7 +68,7 @@ class Check extends FlyingIME {
   for(int mode=0;mode<2;mode++){
    english=mode==1;
    for(int dir:new int[]{22,22,22,21,22}){
-    int goal=4+Math.floorMod(page-4+(dir==21?1:-1),3);
+    int goal=4+Math.floorMod(page-4+(dir==21?1:-1),EMOJI.length);
     for(int j=0;j<4;j++){
      long t=stamp+32*j;
      onKeyDown(dir,new KeyEvent(t,t,0,dir,0,0,device,dir==22?106:105,0,InputDevice.SOURCE_KEYBOARD));

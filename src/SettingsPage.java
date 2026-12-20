@@ -37,7 +37,7 @@ public final class SettingsPage extends Activity {
   pad.stop();screen=n;edit=null;test=null;state=null;
   scroll.removeAllViews();root=new LinearLayout(this);root.setOrientation(1);
   root.setPadding(dp(20),dp(14),dp(20),dp(28));scroll.addView(root);
-  TextView top=text(n==0?"FCITX5     /     P26      0.16  BETA":"‹    "+getString(getApplicationInfo().labelRes),14,0xff45ccff);
+  TextView top=text(n==0?"FCITX5     /     P26      0.20  BETA":"‹    "+getString(getApplicationInfo().labelRes),14,0xff45ccff);
   if(n!=0)top.setOnClickListener(v->home());
   text(title,33,0xffffffff);scroll.scrollTo(0,0);
  }
@@ -239,7 +239,9 @@ public final class SettingsPage extends Activity {
  void guide(){
   begin(3,s("操作指南","Quick guide"));
   hint(s("直接用实体键盘输入拼音，轻点候选词或按空格选首词。键盘左滑下一页，右滑上一页。","Type pinyin on the hardware keyboard. Tap a candidate or press space. Swipe left for next, right for previous."));
-  hint(s("在左下快捷栏左右滑动，切换标点和数字。长按中英键切换输入法。","Swipe the bottom-left strip for punctuation and digits. Hold the language key for the keyboard picker."));
+  hint(s("切到英文后，点 EN 左侧的 ⇪ 锁定大写，再点一次解除。切回中文或换输入框会自动解除。","In English, tap ⇪ to the left of EN to toggle Caps Lock. Switching to Chinese or changing text fields clears it."));
+  hint(s("左边滑动标点和数字，右边滑动功能键。两边都能循环滑动，英文模式向左滑可找到表情。长按中英键切换输入法。","Scroll punctuation and digits on the left, tools on the right. Both wrap around. In English, swipe left on the right strip for emoji. Hold the language key for the keyboard picker."));
+  hint(s("符号和表情每次横滑翻一页，也可直接点选表情分类。中文优先显示中文标点，英文优先显示西文标点。点右侧向下箭头收起面板。","Swipe sideways one page at a time, or tap an emoji category. Symbols start with punctuation for the current language. Tap the down arrow to collapse."));
   hint(s("支持飞字时，在候选词下方的实体键盘上划。定制固件还支持向左长滑清空、向右长滑撤销。","Swipe up below a candidate to pick it on supported hardware. Native firmware adds long swipes to clear (left) or undo (right)."));
  }
  void about(){

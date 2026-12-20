@@ -1,6 +1,6 @@
 # Fcitx5 for P26
 
-[简体中文](README.md) · **English**　|　[Download 0.16 Beta](https://github.com/nightsnack/Fcitx5ForZinwaP26/releases/tag/v0.16-beta) · [Watch the demo (MP4)](docs/flying-demo.mp4) · [Report an issue](https://github.com/nightsnack/Fcitx5ForZinwaP26/issues)
+[简体中文](README.md) · **English**　|　[Download 0.20 Beta](https://github.com/nightsnack/Fcitx5ForZinwaP26/releases/tag/v0.20-beta) · [Watch the demo (MP4)](docs/flying-demo.mp4) · [Report an issue](https://github.com/nightsnack/Fcitx5ForZinwaP26/issues)
 
 A Chinese Pinyin keyboard for the three-row physical keyboard on the ZINWA P26. Type Pinyin, then swipe up beneath a candidate to insert it. A single shortcut row leaves room for your text. Open the number, symbol or emoji panel when you need it.
 
@@ -12,7 +12,7 @@ An unofficial adaptation of [Fcitx5 for Android 0.1.3](https://github.com/fcitx5
 
 ## Try flying keys
 
-1. Install the [APK](https://github.com/nightsnack/Fcitx5ForZinwaP26/releases/download/v0.16-beta/Fcitx5-for-P26-0.16-beta.apk). Open **Fcitx5 for P26**, tap **Enable keyboard**, then **Select keyboard**. Keep a backup keyboard enabled.
+1. Install the [APK](https://github.com/nightsnack/Fcitx5ForZinwaP26/releases/download/v0.20-beta/Fcitx5-for-P26-0.20-beta.apk). Open **Fcitx5 for P26**, tap **Enable keyboard**, then **Select keyboard**. Keep a backup keyboard enabled.
 2. Open **Practice flying keys**, tap the text field and type `nihao` on the physical keyboard. Space accepts the first suggestion. You can also choose one character at a time.
 3. In the example above, 你 is in zone 3. Swipe up over T and Y on the simulated keyboard. Now 好 appears in zone 1. Swipe up over Q and W to finish. The order can change as the keyboard learns.
 
@@ -38,17 +38,16 @@ Shizuku grants broad access. Only authorize a build you trust. The adapter check
 
 - **Candidates and predictions** — Pick unfamiliar names one character at a time. Each page fits up to five candidates, with wider slots for long phrases. After you commit a word, you can choose a follow-up suggestion.
 - **Pages and cursor** — With Shizuku gestures enabled, swipe sideways to page through candidates. With no composition or candidates, swipe sideways to move the cursor. Reverse page swipes in **Gestures & flying keys**.
-- **Shortcuts** — Swipe the lower-left strip to switch between punctuation and digits. Tap 中 / EN for the input language, the globe for another keyboard, or the down arrow to hide the panel.
+- **Shortcuts** — Each strip shows four keys and scrolls independently. Find punctuation and digits on the left and language and panel controls on the right. In English, tap ⇪ for Caps Lock or swipe left on the right strip for emoji. Tap the globe to switch keyboards.
+- **Symbols and emoji** — Swipe one page at a time or tap an emoji category. Tap the arrow on the right to collapse the panel.
 - **Custom dictionary** — Edit phrases or append a UTF-8 TXT file in **Custom dictionary**. Use one entry per line, with full Pinyin, a space and the phrase, such as `feizi 飞字`. The limits are 5,000 lines and 1 MiB per file. Refocus the text field after saving.
 - **Interface language** — Choose English, Simplified Chinese or the system default under **Language / 界面语言**.
 
-| Predictions | Quick digits | Number panel |
-|:---:|:---:|:---:|
-| ![Predictions after 北京](docs/images/predict.png) | ![Shortcut row](docs/images/quick.png) | ![Numbers and operators](docs/images/digits.png) |
-| Chinese symbols | English symbols | Emoji |
-| ![Chinese punctuation](docs/images/symbols.png) | ![English punctuation](docs/images/western.png) | ![More emoji](docs/images/emoji3.png) |
+| Caps Lock and shortcut strips | Seven emoji categories |
+|:---:|:---:|
+| ![P26 shortcuts](docs/images/P26-020-shortcuts.png) | ![P26 emoji](docs/images/P26-020-emoji.png) |
 
-[All 12 screenshots](docs/images) · [Emoji panel](docs/images/emoji.png) · [Settings in Chinese](docs/images/settings.png)
+[Changelog](CHANGELOG.md) · [More screenshots, including earlier versions](docs/images)
 
 ## Privacy and feedback
 
@@ -58,9 +57,9 @@ The APK does not request the INTERNET permission. The keyboard processes what yo
 
 ## Source and builds
 
-[0.16 Beta source ZIP](https://github.com/nightsnack/Fcitx5ForZinwaP26/archive/refs/tags/v0.16-beta-source.zip) · [Build and test](BUILD.md) · [Credits and licenses](NOTICE.md)
+[0.20 Beta source ZIP](https://github.com/nightsnack/Fcitx5ForZinwaP26/archive/refs/tags/v0.20-beta.zip) · [Build and test](BUILD.md) · [Credits and licenses](NOTICE.md)
 
-Start with [FlyingIME.java](src/FlyingIME.java) for candidate selection, [SettingsPage.java](src/SettingsPage.java) for the practice screen, [touch.c](native/touch.c) for swipe recognition and [lex](lex) for the dictionary. The original release tag contains the guides and media. Use the **v0.16-beta-source** tag for the matching code.
+Start with [FlyingIME.java](src/FlyingIME.java) for candidate selection, [SettingsPage.java](src/SettingsPage.java) for the practice screen, [touch.c](native/touch.c) for swipe recognition and [lex](lex) for the dictionary. Use the **v0.20-beta** tag for the matching code.
 
 ## Credits
 

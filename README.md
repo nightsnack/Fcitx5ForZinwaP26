@@ -1,6 +1,6 @@
 # 小企鹅 P26 修改版 · Fcitx5 for P26
 
-**简体中文** · [English](README.en.md)　|　[下载 0.16 Beta](https://github.com/nightsnack/Fcitx5ForZinwaP26/releases/tag/v0.16-beta) · [飞字演示 MP4](docs/flying-demo.mp4) · [反馈问题](https://github.com/nightsnack/Fcitx5ForZinwaP26/issues)
+**简体中文** · [English](README.en.md)　|　[下载 0.20 Beta](https://github.com/nightsnack/Fcitx5ForZinwaP26/releases/tag/v0.20-beta) · [飞字演示 MP4](docs/flying-demo.mp4) · [反馈问题](https://github.com/nightsnack/Fcitx5ForZinwaP26/issues)
 
 给 ZINWA P26 三排实体键盘做的中文拼音输入法。按实体键打拼音，在想要的候选词下方向上划，词就能上屏。平时屏幕底部只留一排快捷键，需要时再展开数字、符号或 Emoji。
 
@@ -12,7 +12,7 @@
 
 ## 先试一次飞字
 
-1. 安装 [APK](https://github.com/nightsnack/Fcitx5ForZinwaP26/releases/download/v0.16-beta/Fcitx5-for-P26-0.16-beta.apk)。打开「小企鹅P26修改版」，依次点「启用输入法」和「切换输入法」。建议保留一个备用输入法。
+1. 安装 [APK](https://github.com/nightsnack/Fcitx5ForZinwaP26/releases/download/v0.20-beta/Fcitx5-for-P26-0.20-beta.apk)。打开「小企鹅P26修改版」，依次点「启用输入法」和「切换输入法」。建议保留一个备用输入法。
 2. 进入「飞字练习」，点输入框，用实体键盘输入 `nihao`。按空格可以直接选第一个候选，也可以单独选字。
 3. 看上面的截图。「你」在第三区，就在屏幕模拟键盘的 T / Y 区域上划。接着「好」到了第一区，再在 Q / W 区域上划。实际顺序会随词库和输入记录变化。
 
@@ -38,17 +38,16 @@ Shizuku 权限范围较广，请只给可信版本授权。适配器检查名为
 
 - **组词与联想**　遇到生僻人名可以逐字选。每页最多五个候选，按词长分配宽度。上屏后还可以接着选联想词。
 - **翻页和光标**　使用 Shizuku 手势时，有候选词就横滑翻页，空闲时横滑移动光标。可在「手势与飞字」里反转翻页方向。
-- **快捷栏**　左右滑动左下角切换标点和数字。点「中 / EN」切换输入语言，点地球切换输入法，点右下角箭头收起面板。
+- **快捷栏**　左右各四键，独立循环滑动。左侧滑动选择标点或数字，右侧切换语言和面板。英文点 ⇪ 锁定大写，左滑右半栏找到表情。点地球切换输入法。
+- **符号和表情**　每次横滑翻一整页，点分类可直接跳到对应的表情页。点面板右侧箭头收起。
 - **自定义词库**　在「自定义词库」里编辑或追加 UTF-8 TXT，每行写全拼、空格和词语，例如 `feizi 飞字`。最多 5,000 行，文件上限 1 MiB。保存后重新进入输入框。
 - **界面语言**　在 Language / 界面语言 里选择简体中文、English 或跟随系统。
 
-| 上屏联想 | 快捷数字 | 数字面板 |
-|:---:|:---:|:---:|
-| ![北京的联想词](docs/images/predict.png) | ![底栏数字](docs/images/quick.png) | ![数字与运算符](docs/images/digits.png) |
-| 中文符号 | 英文符号 | Emoji |
-| ![中文标点](docs/images/symbols.png) | ![英文标点](docs/images/western.png) | ![表情翻页](docs/images/emoji3.png) |
+| 英文大写锁定与双区快捷栏 | 七类 Emoji，点选或整页翻动 |
+|:---:|:---:|
+| ![P26 shortcuts](docs/images/P26-020-shortcuts.png) | ![P26 emoji](docs/images/P26-020-emoji.png) |
 
-[查看全部 12 张截图](docs/images) · [Emoji 表情页](docs/images/emoji.png) · [中文设置](docs/images/settings.png)
+[更新记录](CHANGELOG.md) · [更多截图（含早期版本）](docs/images)
 
 ## 隐私与反馈
 
@@ -58,9 +57,9 @@ APK 未申请 INTERNET 权限。输入法会处理键入的内容，学习数据
 
 ## 源码与构建
 
-[下载 0.16 Beta 源码](https://github.com/nightsnack/Fcitx5ForZinwaP26/archive/refs/tags/v0.16-beta-source.zip) · [构建与测试](BUILD.md) · [组件来源和许可](NOTICE.md)
+[下载 0.20 Beta 源码](https://github.com/nightsnack/Fcitx5ForZinwaP26/archive/refs/tags/v0.20-beta.zip) · [构建与测试](BUILD.md) · [组件来源和许可](NOTICE.md)
 
-选词逻辑见 [FlyingIME.java](src/FlyingIME.java)，练习页见 [SettingsPage.java](src/SettingsPage.java)，手势识别见 [touch.c](native/touch.c)，词库和转换脚本见 [lex](lex)。最初的发布标签只含说明与演示素材，复现此版本请使用 **v0.16-beta-source** 标签。
+选词逻辑见 [FlyingIME.java](src/FlyingIME.java)，练习页见 [SettingsPage.java](src/SettingsPage.java)，手势识别见 [touch.c](native/touch.c)，词库和转换脚本见 [lex](lex)。复现此版本请使用 **v0.20-beta** 标签。
 
 ## 致谢
 
