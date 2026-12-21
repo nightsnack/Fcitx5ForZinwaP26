@@ -21,7 +21,7 @@ A clean build creates a local signing key. Keep private.p12 and .pass private. A
 ## 构建与测试 · Build and test
 
 ```sh
-git clone --branch v0.20-beta https://github.com/nightsnack/Fcitx5ForZinwaP26.git
+git clone --branch v0.22-beta https://github.com/nightsnack/Fcitx5ForZinwaP26.git
 cd Fcitx5ForZinwaP26
 curl -fL --retry 3 "$(cat url)" -o upstream.apk
 bash build.sh

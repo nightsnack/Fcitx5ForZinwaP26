@@ -1,6 +1,6 @@
 # Fcitx5 for P26
 
-[简体中文](README.md) · **English**　|　[Download 0.20 Beta](https://github.com/nightsnack/Fcitx5ForZinwaP26/releases/tag/v0.20-beta) · [Watch the demo (MP4)](docs/flying-demo.mp4) · [Report an issue](https://github.com/nightsnack/Fcitx5ForZinwaP26/issues)
+[简体中文](README.md) · **English**　|　[Download 0.22 Beta](https://github.com/nightsnack/Fcitx5ForZinwaP26/releases/tag/v0.22-beta) · [Changelog](CHANGELOG.md) · [Watch the demo (MP4)](docs/flying-demo.mp4) · [Report an issue](https://github.com/nightsnack/Fcitx5ForZinwaP26/issues)
 
 A Chinese Pinyin keyboard for the three-row physical keyboard on the ZINWA P26. Type Pinyin, then swipe up beneath a candidate to insert it. A single shortcut row leaves room for your text. Open the number, symbol or emoji panel when you need it.
 
@@ -12,7 +12,7 @@ An unofficial adaptation of [Fcitx5 for Android 0.1.3](https://github.com/fcitx5
 
 ## Try flying keys
 
-1. Install the [APK](https://github.com/nightsnack/Fcitx5ForZinwaP26/releases/download/v0.20-beta/Fcitx5-for-P26-0.20-beta.apk). Open **Fcitx5 for P26**, tap **Enable keyboard**, then **Select keyboard**. Keep a backup keyboard enabled.
+1. Install the [APK](https://github.com/nightsnack/Fcitx5ForZinwaP26/releases/download/v0.22-beta/Fcitx5-for-P26-0.22-beta.apk). Open **Fcitx5 for P26**, tap **Enable keyboard**, then **Select keyboard**. Keep a backup keyboard enabled.
 2. Open **Practice flying keys**, tap the text field and type `nihao` on the physical keyboard. Space accepts the first suggestion. You can also choose one character at a time.
 3. In the example above, 你 is in zone 3. Swipe up over T and Y on the simulated keyboard. Now 好 appears in zone 1. Swipe up over Q and W to finish. The order can change as the keyboard learns.
 
@@ -57,9 +57,9 @@ The APK does not request the INTERNET permission. The keyboard processes what yo
 
 ## Source and builds
 
-[0.20 Beta source ZIP](https://github.com/nightsnack/Fcitx5ForZinwaP26/archive/refs/tags/v0.20-beta.zip) · [Build and test](BUILD.md) · [Credits and licenses](NOTICE.md)
+[0.22 Beta source ZIP](https://github.com/nightsnack/Fcitx5ForZinwaP26/archive/refs/tags/v0.22-beta.zip) · [Build and test](BUILD.md) · [Credits and licenses](NOTICE.md)
 
-Start with [FlyingIME.java](src/FlyingIME.java) for candidate selection, [SettingsPage.java](src/SettingsPage.java) for the practice screen, [touch.c](native/touch.c) for swipe recognition and [lex](lex) for the dictionary. Use the **v0.20-beta** tag for the matching code.
+Start with [FlyingIME.java](src/FlyingIME.java) for candidate selection, [SettingsPage.java](src/SettingsPage.java) for the practice screen, [touch.c](native/touch.c) for swipe recognition and [lex](lex) for the dictionary. Use the **v0.22-beta** tag for the matching code.
 
 ## Credits
 

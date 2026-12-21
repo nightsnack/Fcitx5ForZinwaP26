@@ -37,7 +37,7 @@ public final class SettingsPage extends Activity {
   pad.stop();screen=n;edit=null;test=null;state=null;
   scroll.removeAllViews();root=new LinearLayout(this);root.setOrientation(1);
   root.setPadding(dp(20),dp(14),dp(20),dp(28));scroll.addView(root);
-  TextView top=text(n==0?"FCITX5     /     P26      0.20  BETA":"‹    "+getString(getApplicationInfo().labelRes),14,0xff45ccff);
+  TextView top=text(n==0?"FCITX5     /     P26      0.22  BETA":"‹    "+getString(getApplicationInfo().labelRes),14,0xff45ccff);
   if(n!=0)top.setOnClickListener(v->home());
   text(title,33,0xffffffff);scroll.scrollTo(0,0);
  }

@@ -7,6 +7,22 @@ class Check extends FlyingIME {
  int hit=-1;
  @Override void pick(int n,boolean fly){hit=n;}
  void test(){
+  android.view.inputmethod.EditorInfo field=new android.view.inputmethod.EditorInfo();
+  field.packageName="com.android.chrome";
+  field.inputType=0x280011;field.imeOptions=0x12000002;
+  if(directInput(field))throw new AssertionError("Chrome omnibox");
+  field.imeOptions|=android.view.inputmethod.EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING;
+  if(!directInput(field))throw new AssertionError("private editor");
+  field.imeOptions=0;
+  for(int type:new int[]{0x81,0x91,0xe1,0x21,0xd1,2,3,4}){
+   field.inputType=type;
+   if(!directInput(field))throw new AssertionError("direct input "+type);
+  }
+  field.packageName="other";field.inputType=0x11;
+  if(!directInput(field))throw new AssertionError("other URI");
+  field.inputType=1;
+  if(directInput(field))throw new AssertionError("plain text");
+  android.util.Log.i("P26Check","Chrome omnibox and direct input PASS");
   int device=-1;
   for(int id:InputDevice.getDeviceIds())if("touch_kbd".equals(InputDevice.getDevice(id).getName()))device=id;
   if(device<0)throw new AssertionError("touch_kbd");
@@ -84,7 +100,31 @@ class Check extends FlyingIME {
   Check t=new Check();
   try{
    var field=android.content.ContextWrapper.class.getDeclaredField("mBase");field.setAccessible(true);field.set(t,new ContextThemeWrapper(context,android.R.style.Theme_Material));
-   t.onCreateInputView();t.test();
+   t.onCreateInputView();
+   int pad=-1;
+   for(int id:InputDevice.getDeviceIds())if("touch_kbd".equals(InputDevice.getDevice(id).getName()))pad=id;
+   if(pad<0)throw new AssertionError("No P26 pad");
+   t.textEditor=true;
+   android.widget.EditText box=new android.widget.EditText(t.getBaseContext());
+   box.setLayoutParams(new ViewGroup.LayoutParams(1000,200));box.setSingleLine(true);box.setText("测试abcdef");box.setSelection(8);
+   box.measure(1000|View.MeasureSpec.EXACTLY,200|View.MeasureSpec.EXACTLY);box.layout(0,0,1000,200);
+   long now=SystemClock.uptimeMillis();
+   KeyEvent up=new KeyEvent(now,now,0,19,0,0,pad,103);
+   boolean took=t.onKeyDown(19,up);
+   if(!took)box.onKeyDown(19,up);
+   android.util.Log.i("P26Check","touch_kbd up: consumed="+took+" cursor 8 -> "+box.getSelectionStart());
+   if(!took||box.getSelectionStart()!=8)throw new AssertionError("cursor jumped");
+   for(int scan:new int[]{59,60,61,62,63,103}){
+    for(int mode=0;mode<3;mode++){
+     t.english=mode==1;t.plain=mode==2;
+     KeyEvent event=new KeyEvent(now,now,0,19,0,0,pad,scan);
+     if(!t.onKeyDown(19,event)||!t.onKeyUp(19,KeyEvent.changeAction(event,1)))throw new AssertionError("UP leak");
+    }
+   }
+   t.plain=t.english=false;
+   if(t.onKeyDown(19,new KeyEvent(now,now,0,19,0,0,-1,103)))throw new AssertionError("external UP");
+   if(t.onKeyDown(21,new KeyEvent(now,now,0,21,0,0,pad,105)))throw new AssertionError("left blocked");
+   t.test();
   }catch(Exception e){throw new RuntimeException(e);}
  }
 }

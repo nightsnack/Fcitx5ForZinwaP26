@@ -729,6 +729,22 @@ public class FlyingIME extends InputMethodService {
      sendDownUpKeyEvents(KeyEvent.KEYCODE_DEL);});
   }
  }
+ // Chrome uses a URI editor for both URLs and search queries.
+ static boolean directInput(EditorInfo e){
+  if((e.inputType&InputType.TYPE_MASK_CLASS)!=InputType.TYPE_CLASS_TEXT||
+     (e.imeOptions&EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING)!=0)return true;
+  switch(e.inputType&InputType.TYPE_MASK_VARIATION){
+   case InputType.TYPE_TEXT_VARIATION_URI:
+    return !"com.android.chrome".equals(e.packageName);
+   case InputType.TYPE_TEXT_VARIATION_PASSWORD:
+   case InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD:
+   case InputType.TYPE_TEXT_VARIATION_WEB_PASSWORD:
+   case InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS:
+   case InputType.TYPE_TEXT_VARIATION_WEB_EMAIL_ADDRESS:
+    return true;
+   default:return false;
+  }
+ }
  public void onStartInput(EditorInfo e,boolean restarting){
   cancelEarlyDelete();
   super.onStartInput(e,restarting);
@@ -745,11 +761,11 @@ public class FlyingIME extends InputMethodService {
   String phrases=Phrases.read(this);
   if(!loadedPhrases.equals(phrases)){custom=Phrases.parse(phrases);loadedPhrases=phrases;}
   forget();expectedCursor=-1;cursor=Math.min(e.initialSelStart,e.initialSelEnd);
-  int cl=e.inputType&15,v=e.inputType&0xff0;
+  int cl=e.inputType&InputType.TYPE_MASK_CLASS;
   textEditor=cl==InputType.TYPE_CLASS_TEXT;
   if(!restarting||!textEditor)capsLocked=false;
   numeric=cl==2||cl==3||cl==4;
-  plain=cl!=1||v==128||v==144||v==224||v==16||v==32||v==208||(e.imeOptions&0x1000000)!=0;
+  plain=directInput(e);
   int id=++session;clear();panel(numeric?1:0);
   if(!restarting&&base!=null){quick.stop();tools.stop();quick.move(numeric?4:0);tools.move(0);}
   String pkg=e.packageName;int uid=getCurrentInputBinding()==null?0:getCurrentInputBinding().getUid();
@@ -787,7 +803,14 @@ public class FlyingIME extends InputMethodService {
    },deleteToken,at);
   }
  }
+ // An unhandled touchpad UP moves a single-line Android editor to offset zero.
+ boolean padUp(int k,KeyEvent e){
+  if(k!=KeyEvent.KEYCODE_DPAD_UP||!textEditor)return false;
+  InputDevice device=e.getDevice();
+  return device!=null&&"touch_kbd".equals(device.getName());
+ }
  @Override public boolean onKeyUp(int k,KeyEvent e){
+  if(padUp(k,e)&&!e.isCtrlPressed()&&!e.isAltPressed()&&!e.isMetaPressed())return true;
   if(k==KeyEvent.KEYCODE_DEL)cancelEarlyDelete();
   if(capsKeys.indexOfKey(k)>=0&&capsKeys.get(k)==e.getDeviceId()){
    capsKeys.delete(k);return true;
@@ -799,6 +822,10 @@ public class FlyingIME extends InputMethodService {
   if(k==KeyEvent.KEYCODE_DEL)startEarlyDelete(e);else cancelEarlyDelete();
   if(savedText!=null&&(k>=29&&k<=54||k==62||k==66))forget();
   if(e.isCtrlPressed()||e.isAltPressed()||e.isMetaPressed())return super.onKeyDown(k,e);
+  if(padUp(k,e)){
+   if(!plain&&!english)zoneKey(k,e);
+   return true;
+  }
   // A focused chat can have a live editor with no input view yet.
   // Let this same event continue through normal pinyin/English processing.
   if(!plain&&k>=KeyEvent.KEYCODE_A&&k<=KeyEvent.KEYCODE_Z&&e.getRepeatCount()==0&&

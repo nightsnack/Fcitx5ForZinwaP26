@@ -1,6 +1,6 @@
 # 小企鹅 P26 修改版 · Fcitx5 for P26
 
-**简体中文** · [English](README.en.md)　|　[下载 0.20 Beta](https://github.com/nightsnack/Fcitx5ForZinwaP26/releases/tag/v0.20-beta) · [飞字演示 MP4](docs/flying-demo.mp4) · [反馈问题](https://github.com/nightsnack/Fcitx5ForZinwaP26/issues)
+**简体中文** · [English](README.en.md)　|　[下载 0.22 Beta](https://github.com/nightsnack/Fcitx5ForZinwaP26/releases/tag/v0.22-beta) · [更新记录](CHANGELOG.md) · [飞字演示 MP4](docs/flying-demo.mp4) · [反馈问题](https://github.com/nightsnack/Fcitx5ForZinwaP26/issues)
 
 给 ZINWA P26 三排实体键盘做的中文拼音输入法。按实体键打拼音，在想要的候选词下方向上划，词就能上屏。平时屏幕底部只留一排快捷键，需要时再展开数字、符号或 Emoji。
 
@@ -12,7 +12,7 @@
 
 ## 先试一次飞字
 
-1. 安装 [APK](https://github.com/nightsnack/Fcitx5ForZinwaP26/releases/download/v0.20-beta/Fcitx5-for-P26-0.20-beta.apk)。打开「小企鹅P26修改版」，依次点「启用输入法」和「切换输入法」。建议保留一个备用输入法。
+1. 安装 [APK](https://github.com/nightsnack/Fcitx5ForZinwaP26/releases/download/v0.22-beta/Fcitx5-for-P26-0.22-beta.apk)。打开「小企鹅P26修改版」，依次点「启用输入法」和「切换输入法」。建议保留一个备用输入法。
 2. 进入「飞字练习」，点输入框，用实体键盘输入 `nihao`。按空格可以直接选第一个候选，也可以单独选字。
 3. 看上面的截图。「你」在第三区，就在屏幕模拟键盘的 T / Y 区域上划。接着「好」到了第一区，再在 Q / W 区域上划。实际顺序会随词库和输入记录变化。
 
@@ -57,9 +57,9 @@ APK 未申请 INTERNET 权限。输入法会处理键入的内容，学习数据
 
 ## 源码与构建
 
-[下载 0.20 Beta 源码](https://github.com/nightsnack/Fcitx5ForZinwaP26/archive/refs/tags/v0.20-beta.zip) · [构建与测试](BUILD.md) · [组件来源和许可](NOTICE.md)
+[下载 0.22 Beta 源码](https://github.com/nightsnack/Fcitx5ForZinwaP26/archive/refs/tags/v0.22-beta.zip) · [构建与测试](BUILD.md) · [组件来源和许可](NOTICE.md)
 
-选词逻辑见 [FlyingIME.java](src/FlyingIME.java)，练习页见 [SettingsPage.java](src/SettingsPage.java)，手势识别见 [touch.c](native/touch.c)，词库和转换脚本见 [lex](lex)。复现此版本请使用 **v0.20-beta** 标签。
+选词逻辑见 [FlyingIME.java](src/FlyingIME.java)，练习页见 [SettingsPage.java](src/SettingsPage.java)，手势识别见 [touch.c](native/touch.c)，词库和转换脚本见 [lex](lex)。复现此版本请使用 **v0.22-beta** 标签。
 
 ## 致谢
 

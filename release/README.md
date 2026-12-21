@@ -1,6 +1,6 @@
 # 小企鹅P26修改版 · Fcitx5 for P26
 
-0.20 Beta，面向 P26 实体键盘。非 Fcitx 官方发行版。安装包仅含 arm64-v8a，最低 Android 11。本版开发测试设备为 P26 定制 LineageOS，未验证其他机型、原厂 Android 14 或未修改的 LOS。
+0.22 Beta，面向 P26 实体键盘。非 Fcitx 官方发行版。安装包仅含 arm64-v8a，最低 Android 11。本版开发测试设备为 P26 定制 LineageOS，未验证其他机型、原厂 Android 14 或未修改的 LOS。
 
 ## 新版体验
 
